@@ -13,7 +13,7 @@ from jwt import PyJWKClient
 if TYPE_CHECKING:
     from fastapi import Request
 
-from ..models import CurrentUser
+from ..core.models import CurrentUser
 
 
 @dataclass

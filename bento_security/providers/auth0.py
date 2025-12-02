@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any
 import jwt
 from jwt import PyJWKClient
 
-from ..models import CurrentTenant, CurrentUser
+from ..core.models import CurrentTenant, CurrentUser
 from .base import AuthProvider
 from .m2m import M2MAuthMixin, M2MConfig
 

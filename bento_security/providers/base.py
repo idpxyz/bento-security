@@ -5,10 +5,10 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
-from ..models import CurrentTenant, CurrentUser
+from ..core.models import CurrentTenant, CurrentUser
 
 if TYPE_CHECKING:
-    from fastapi import Request
+    from ..core.abstractions import RequestLike
 
 
 class AuthProvider(ABC):
@@ -19,7 +19,7 @@ class AuthProvider(ABC):
     """
 
     @abstractmethod
-    async def get_current_user(self, request: Request) -> CurrentUser | None:
+    async def get_current_user(self, request: RequestLike) -> CurrentUser | None:
         """Extract and validate user information from the request.
 
         Args:
@@ -34,7 +34,7 @@ class AuthProvider(ABC):
         pass
 
     @abstractmethod
-    async def get_current_tenant(self, request: Request) -> CurrentTenant | None:
+    async def get_current_tenant(self, request: RequestLike) -> CurrentTenant | None:
         """Extract tenant information from the request.
 
         Args:
@@ -79,7 +79,7 @@ class AuthProvider(ABC):
         """
         return False
 
-    def should_use_m2m_auth(self, request: Request) -> bool:
+    def should_use_m2m_auth(self, request: RequestLike) -> bool:
         """Determine if M2M authentication should be used for this request.
 
         This method checks various request indicators to determine if the
@@ -93,7 +93,7 @@ class AuthProvider(ABC):
         """
         return False
 
-    async def authenticate_m2m(self, request: Request) -> CurrentUser | None:
+    async def authenticate_m2m(self, request: RequestLike) -> CurrentUser | None:
         """Authenticate using M2M (Machine-to-Machine) credentials.
 
         This method performs the full M2M authentication flow:

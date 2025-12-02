@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from .context import SecurityContext
-from .providers.base import AuthProvider
+from ..core.context import SecurityContext
+from ..providers.base import AuthProvider
 
 if TYPE_CHECKING:
     from fastapi import FastAPI, Request

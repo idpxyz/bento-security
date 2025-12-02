@@ -1,28 +1,38 @@
 # Bento Security
 
-Optional security module for Bento Framework that provides authentication and authorization capabilities for CQRS handlers.
+**Framework-agnostic authentication and authorization for Python web applications.**
+
+Supports FastAPI, Django, Flask, and any Python web framework through a unified, extensible interface.
 
 ## Features
 
-- 🔐 **Multiple Auth Providers**: Support for Logto, Auth0, Keycloak, and custom providers
+- 🔐 **Multiple Auth Providers**: Logto, Auth0, Keycloak, and custom providers
+- 🌐 **Framework Agnostic**: Works with FastAPI, Django, Flask, and more
 - 🎯 **CQRS Integration**: Seamless integration with CommandHandler and QueryHandler
-- 🛡️ **Declarative Security**: Use decorators to secure handlers
-- 🔄 **FastAPI Ready**: Built-in FastAPI middleware and dependencies
+- 🛡️ **Declarative Security**: Use decorators to secure endpoints and handlers
+- 🤖 **M2M Authentication**: Machine-to-Machine authentication support
 - 👥 **Multi-tenant**: Optional tenant isolation support
-- 📝 **Audit Logging**: Automatic audit trail for commands
-- 🧪 **Easy Testing**: Context-based security for unit tests
+- 📊 **Permission & Roles**: Fine-grained access control
+- 🧪 **Easy Testing**: Mock-friendly design for unit tests
+- 🔧 **Type Safe**: Complete type hints with Python 3.11+
 
 ## Installation
 
 ```bash
-# Basic installation
+# Core library (framework-agnostic)
 pip install bento-security
 
-# With Logto provider
-pip install bento-security[logto]
+# With FastAPI
+pip install bento-security[fastapi]
 
-# With Auth0 provider  
-pip install bento-security[auth0]
+# With Django
+pip install bento-security[django]
+
+# With Flask
+pip install bento-security[flask]
+
+# All frameworks
+pip install bento-security[all]
 ```
 
 ## Quick Start
@@ -39,13 +49,38 @@ auth_provider = LogtoAuthProvider(
 )
 ```
 
-### 2. Add Security Middleware
+### 2. Framework Integration
+
+#### **FastAPI**
 
 ```python
 from fastapi import FastAPI
-from bento_security import add_security_middleware
+from bento_security.fastapi import add_security_middleware
 
 app = FastAPI()
+add_security_middleware(app, auth_provider)
+```
+
+#### **Django**
+
+```python
+# settings.py
+MIDDLEWARE = [
+    ...
+    'bento_security.django.SecurityMiddleware',
+]
+
+from bento_security.providers.logto import LogtoAuthProvider
+BENTO_AUTH_PROVIDER = LogtoAuthProvider(...)
+```
+
+#### **Flask**
+
+```python
+from flask import Flask
+from bento_security.flask import add_security_middleware
+
+app = Flask(__name__)
 add_security_middleware(app, auth_provider)
 ```
 
@@ -225,6 +260,31 @@ Bento Security follows the same principles as Bento Framework:
 │ Handlers       │    │ Logic            │
 └─────────────────┘    └──────────────────┘
 ```
+
+## 📚 Documentation
+
+### **Guides**
+- [Django & Flask Integration Guide](./docs/guides/DJANGO_FLASK_GUIDE.md) - Complete guide for Django and Flask
+- [Framework Independence](./docs/guides/FRAMEWORK_INDEPENDENCE.md) - Understanding framework-agnostic design
+
+### **Architecture**
+- [Architecture Documentation](./docs/architecture/) - Design principles and decisions
+- [Refactoring Guide](./docs/architecture/REFACTORING_GUIDE.md) - Migration from framework-specific to agnostic
+
+### **Implementation**
+- [Django & Flask Implementation](./docs/implementation/DJANGO_FLASK_IMPLEMENTATION.md) - SDK implementation details
+- [JWT Implementation](./docs/implementation/JWT_IMPLEMENTATION_SUMMARY.md) - JWT authentication details
+- [M2M Authentication](./docs/implementation/M2M_AUTHENTICATION_SUMMARY.md) - M2M implementation
+
+📖 **[Full Documentation Index](./docs/README.md)**
+
+## 💻 Examples
+
+- **FastAPI**: [Modern FastAPI App](./examples/modern_fastapi_app/) - Complete runnable example
+- **Flask**: [Flask Example](./examples/flask_example.py) - Runnable Flask application
+- **Django**: [Django Example](./examples/django_example.py) - Django integration code
+
+🚀 **[All Examples](./examples/README.md)**
 
 ## License
 

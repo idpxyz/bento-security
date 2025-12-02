@@ -33,7 +33,6 @@ classifiers = [
 ]
 
 dependencies = [
-    "fastapi>=0.100.0",
     "pydantic>=2.0.0",
     "pyjwt>=2.8.0",
     "cryptography>=41.0.0",
@@ -41,8 +40,22 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+fastapi = [
+    "fastapi>=0.100.0",
+]
+django = [
+    "django>=4.0.0",
+]
+flask = [
+    "flask>=2.0.0",
+]
 logto = [
     # "logto>=1.0.0",  # 当可用时启用
+]
+all = [
+    "fastapi>=0.100.0",
+    "django>=4.0.0",
+    "flask>=2.0.0",
 ]
 auth0 = [
     "auth0-python>=4.0.0",

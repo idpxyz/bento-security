@@ -5,8 +5,8 @@ from __future__ import annotations
 import functools
 from typing import Any, TypeVar
 
-from .context import SecurityContext
-from .models import PermissionDeniedError, UnauthorizedError
+from .core.context import SecurityContext
+from .core.models import PermissionDeniedError, UnauthorizedError
 
 
 # Import the original decorators from bento-core
