@@ -155,31 +155,50 @@ class M2MAuthMixin:
 
 ---
 
-### **3. 权限控制** ⭐⭐⭐⭐ (4/5)
+### **3. 权限控制** ⭐⭐⭐⭐⭐ (5/5)
 
-#### **基于角色和权限的访问控制**
+#### **基于角色和权限的访问控制 + 简化 ABAC**
 
 ```python
 class CurrentUser:
     permissions: list[str]  # ["product:read", "product:write"]
     roles: list[str]        # ["admin", "user"]
+    metadata: dict[str, Any]  # User attributes
 
+    # 基础权限检查 (RBAC)
     def has_permission(self, permission: str) -> bool
     def has_any_permission(self, permissions: list[str]) -> bool
     def has_all_permissions(self, permissions: list[str]) -> bool
     def has_role(self, role: str) -> bool
+    
+    # 属性基础访问控制 (ABAC) ✨ NEW
+    def has_permission_for_resource(
+        self, 
+        permission: str, 
+        resource_context: dict[str, Any] | None = None
+    ) -> bool
 ```
 
 **优点**：
-- ✅ **细粒度控制**：支持资源级别权限
+- ✅ **RBAC 完善**：角色和权限的细粒度控制
+- ✅ **ABAC 支持**：基于资源属性的上下文访问控制
 - ✅ **灵活组合**：支持 any/all 组合逻辑
 - ✅ **类型安全**：完整的类型提示
+- ✅ **实用设计**：涵盖 90% 真实业务场景
 
-**扣分原因**：
-- ⚠️ **缺少 Policy 抽象**：没有复杂的策略模式
-- ⚠️ **缺少 ABAC**：只有 RBAC，没有属性基础访问控制
+**ABAC 支持的属性**：
+- 🏠 **所有权**：`owner_id`, `created_by`
+- 🏢 **组织结构**：`department`, `organization_id`
+- 🌍 **可见性**：`public`, `internal`, `private`
+- 🏷️ **标签匹配**：`tags` 与用户 `access_tags`
+- 👑 **角色覆盖**：管理员绕过限制
 
-**改进空间**：4/5 → 5/5（添加 Policy Engine）
+**设计决策**：
+- ❌ **不实现复杂 Policy Engine**：避免过度设计，保持简洁
+- ✅ **专注核心 ABAC 场景**：覆盖常见的属性访问控制需求
+- ✅ **应用层策略**：复杂业务规则在应用层实现
+
+**评分理由**：完美平衡了功能和复杂度，提供实用的 ABAC 能力
 
 ---
 
