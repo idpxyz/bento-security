@@ -1,6 +1,7 @@
 """Pytest configuration and fixtures for bento-security tests."""
 
 import pytest
+
 from bento_security import CurrentTenant, CurrentUser, SecurityContext
 
 

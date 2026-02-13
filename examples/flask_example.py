@@ -6,8 +6,6 @@ Run:
     python flask_example.py
 """
 
-from flask import Flask, g, jsonify
-
 from bento_security.flask import (
     add_security_middleware,
     get_current_user,
@@ -15,6 +13,8 @@ from bento_security.flask import (
     require_permission,
     require_role,
 )
+from flask import Flask, jsonify
+
 from bento_security.providers.logto import LogtoAuthProvider
 
 # Create Flask app
@@ -58,13 +58,13 @@ async def protected_endpoint():
 async def create_product():
     """Create product endpoint requiring specific permission."""
     user = get_current_user()
-    
+
     # Your business logic here
     product_data = {
         "name": "New Product",
         "created_by": user.id
     }
-    
+
     return jsonify({
         "message": "Product created",
         "product": product_data
@@ -77,7 +77,7 @@ async def create_product():
 async def admin_panel():
     """Admin panel requiring admin role."""
     user = get_current_user()
-    
+
     return jsonify({
         "message": "Admin panel",
         "user_id": user.id,
@@ -92,7 +92,7 @@ async def admin_panel():
 async def custom_check():
     """Endpoint with custom permission logic."""
     user = get_current_user()
-    
+
     # Check multiple permissions
     required_permissions = ["product:read", "product:write"]
     if not user.has_all_permissions(required_permissions):
@@ -100,7 +100,7 @@ async def custom_check():
             "error": "Insufficient permissions",
             "required": required_permissions
         }), 403
-    
+
     return jsonify({
         "message": "Access granted",
         "user_permissions": user.permissions
@@ -113,7 +113,7 @@ async def custom_check():
 async def get_me():
     """Get current user information."""
     user = get_current_user()
-    
+
     return jsonify({
         "id": user.id,
         "username": user.username,
@@ -130,7 +130,7 @@ async def get_me():
 async def optional_auth():
     """Endpoint where authentication is optional."""
     user = get_current_user()
-    
+
     if user:
         return jsonify({
             "message": "Welcome back!",
@@ -168,5 +168,5 @@ if __name__ == "__main__":
     print("- GET  /optional-auth - Optional authentication")
     print("\nStarting server on http://localhost:5000")
     print("=" * 60)
-    
+
     app.run(debug=True, port=5000)

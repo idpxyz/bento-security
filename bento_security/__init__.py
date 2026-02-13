@@ -1,12 +1,5 @@
-"""Bento Security - Framework-agnostic security module.
+"""Bento Security - Framework-agnostic authentication and authorization."""
 
-This module provides authentication and authorization capabilities
-for web applications, supporting FastAPI, Django, Flask, and more.
-
-Features:
-- JWT authentication with multiple providers (Logto, Auth0, etc.)
-- M2M (Machine-to-Machine) authentication
-- Permission and role-based access control
 - Multi-tenant support
 - Framework-agnostic core with adapters for popular frameworks
 """
@@ -31,6 +24,9 @@ from .decorators import secured_command_handler, secured_query_handler
 
 # Providers
 from .providers import AuthProvider, LogtoAuthProvider
+
+# Permissions
+from .permissions.definitions import ProductPermissions, OrderPermissions, SystemPermissions
 
 # Framework integrations (imported lazily to avoid dependencies)
 try:
@@ -73,4 +69,8 @@ __all__ = [
     # Providers
     "AuthProvider",
     "LogtoAuthProvider",
+    # Permissions
+    "ProductPermissions",
+    "OrderPermissions", 
+    "SystemPermissions",
 ]

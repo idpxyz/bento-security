@@ -1,8 +1,8 @@
 """Integration tests for FastAPI middleware."""
 
-from typing import Any
 
 import pytest
+from bento_security.fastapi import SecurityConfig
 from fastapi import FastAPI, Request
 
 from bento_security import (
@@ -12,7 +12,6 @@ from bento_security import (
     add_security_middleware,
     add_security_middleware_with_config,
 )
-from bento_security.fastapi import SecurityConfig
 from bento_security.providers.base import AuthProvider
 
 
@@ -281,9 +280,8 @@ class TestFastAPIDependencies:
     @pytest.mark.asyncio
     async def test_get_current_user_dependency(self, app, mock_user):
         """Test get_current_user_dependency."""
-        from fastapi import Depends
-
         from bento_security.fastapi import get_current_user_dependency
+        from fastapi import Depends
 
         provider = MockAuthProvider(user=mock_user)
         add_security_middleware(app, provider)
@@ -305,9 +303,8 @@ class TestFastAPIDependencies:
     @pytest.mark.asyncio
     async def test_get_current_user_optional_dependency(self, app):
         """Test get_current_user_optional_dependency."""
-        from fastapi import Depends
-
         from bento_security.fastapi import get_current_user_optional_dependency
+        from fastapi import Depends
 
         provider = MockAuthProvider(user=None)
         add_security_middleware(app, provider)
@@ -331,9 +328,8 @@ class TestFastAPIDependencies:
     @pytest.mark.asyncio
     async def test_get_current_tenant_dependency(self, app, mock_user, mock_tenant):
         """Test get_current_tenant_dependency."""
-        from fastapi import Depends
-
         from bento_security.fastapi import get_current_tenant_dependency
+        from fastapi import Depends
 
         provider = MockAuthProvider(user=mock_user, tenant=mock_tenant)
         add_security_middleware(app, provider)

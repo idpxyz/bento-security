@@ -1,6 +1,7 @@
 """Unit tests for security models."""
 
 import pytest
+
 from bento_security import (
     CurrentTenant,
     CurrentUser,

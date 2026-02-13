@@ -1,11 +1,10 @@
 """Integration tests for JWT verification in LogtoAuthProvider."""
 
-from datetime import datetime, timedelta
-from unittest.mock import AsyncMock, MagicMock, patch
+from datetime import UTC, datetime, timedelta
+from unittest.mock import MagicMock, patch
 
 import jwt
 import pytest
-from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 
 from bento_security.providers.logto import LogtoAuthProvider
@@ -29,8 +28,7 @@ def create_test_jwt(
     **claims,
 ):
     """Create a test JWT token."""
-    from datetime import timezone
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     payload = {
         "iss": f"{endpoint}/oidc",
         "aud": app_id,

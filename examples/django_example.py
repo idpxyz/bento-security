@@ -72,13 +72,13 @@ async def protected_endpoint(request):
 @require_permission("product:create")
 async def create_product(request):
     user = get_current_user(request)
-    
+
     # Your business logic here
     product_data = {
         "name": "New Product",
         "created_by": user.id
     }
-    
+
     return JsonResponse({
         "message": "Product created",
         "product": product_data
@@ -90,13 +90,13 @@ from bento_security.models import CurrentUser
 
 async def admin_only(request):
     user: CurrentUser = get_current_user(request)
-    
+
     if not user:
         return JsonResponse({"error": "Authentication required"}, status=401)
-    
+
     if not user.has_role("admin"):
         return JsonResponse({"error": "Admin role required"}, status=403)
-    
+
     return JsonResponse({
         "message": "Admin panel",
         "permissions": user.permissions,
@@ -114,7 +114,7 @@ from . import views
 urlpatterns = [
     # Public endpoint
     path('public/', views.public_endpoint, name='public'),
-    
+
     # Protected endpoints
     path('protected/', views.protected_endpoint, name='protected'),
     path('products/', views.create_product, name='create_product'),
@@ -133,7 +133,7 @@ from bento_security.models import CurrentUser
 
 class MockAuthProvider(AuthProvider):
     \"\"\"Mock auth provider for testing.\"\"\"
-    
+
     async def get_current_user(self, request):
         # Return test user
         return CurrentUser(
@@ -143,26 +143,26 @@ class MockAuthProvider(AuthProvider):
             permissions=["product:create", "product:read"],
             roles=["user"]
         )
-    
+
     async def get_current_tenant(self, request):
         return None
-    
+
     async def get_user_permissions(self, user_id):
         return ["product:create", "product:read"]
 
 
 class ProductAPITest(TestCase):
-    
+
     async def test_create_product_with_permission(self):
         client = AsyncClient()
-        
+
         # Mock authentication
         response = await client.post(
             '/products/',
             json={"name": "Test Product"},
             headers={"Authorization": "Bearer test-token"}
         )
-        
+
         self.assertEqual(response.status_code, 200)
         self.assertIn('product', response.json())
 """

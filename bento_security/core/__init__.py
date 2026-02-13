@@ -6,7 +6,12 @@ This module contains the framework-agnostic core components:
 - CurrentUser, CurrentTenant: Security models
 """
 
-from .abstractions import FastAPIRequestAdapter, FastAPIURLAdapter, RequestLike, URLLike
+from .abstractions import (
+    FastAPIRequestAdapter,
+    FastAPIURLAdapter,
+    RequestLike,
+    URLLike,
+)
 from .context import SecurityContext
 from .models import (
     CurrentTenant,

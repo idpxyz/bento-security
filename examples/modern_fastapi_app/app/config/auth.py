@@ -1,5 +1,7 @@
 """认证提供器配置 - 这是唯一知道具体认证平台的地方."""
 
+from typing import cast
+
 from bento_security.providers.auth0 import Auth0AuthProvider
 from bento_security.providers.base import AuthProvider
 from bento_security.providers.logto import LogtoAuthProvider
@@ -26,8 +28,8 @@ def create_auth_provider() -> AuthProvider:
             raise ValueError("Logto configuration is incomplete")
 
         return LogtoAuthProvider(
-            endpoint=settings.logto_endpoint,
-            app_id=settings.logto_app_id,
+            endpoint=cast(str, settings.logto_endpoint),
+            app_id=cast(str, settings.logto_app_id),
             app_secret=settings.logto_app_secret,  # M2M 支持（可选）
             resource_indicator=settings.logto_resource,
         )
@@ -37,11 +39,12 @@ def create_auth_provider() -> AuthProvider:
             raise ValueError("Auth0 configuration is incomplete")
 
         return Auth0AuthProvider(
-            domain=settings.auth0_domain,
-            client_id=settings.auth0_client_id,
+            domain=cast(str, settings.auth0_domain),
+            client_id=cast(str, settings.auth0_client_id),
             client_secret=settings.auth0_client_secret,  # M2M 支持（可选）
             audience=settings.auth0_audience,
         )
 
     else:
-        raise ValueError(f"Unsupported auth platform: {platform}. Supported: logto, auth0")
+        supported_platforms = "logto, auth0"
+        raise ValueError(f"Unsupported auth platform: {platform}. Supported: {supported_platforms}")

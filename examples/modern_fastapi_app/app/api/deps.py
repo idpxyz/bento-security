@@ -1,29 +1,39 @@
-"""API 层依赖 - 提供路由所需的依赖."""
+"""应用依赖 - 统一管理所有 FastAPI 依赖."""
 
+from functools import lru_cache
 from typing import Annotated
 
-from fastapi import Depends, HTTPException, Request, status
+from fastapi import Depends, HTTPException, status
 
+from app.config.auth import create_auth_provider
 from app.config.settings import settings
-from app.core.dependencies import get_auth_provider
 from bento_security import CurrentUser
+from bento_security.integrations.fastapi import get_current_user_dependency
 from bento_security.providers.base import AuthProvider
 
+# ============================================================
+# 基础服务依赖
+# ============================================================
 
-async def get_current_user(
-    request: Request,
-    auth_provider: Annotated[AuthProvider, Depends(get_auth_provider)],
-) -> CurrentUser:
+
+@lru_cache
+def get_auth_provider() -> AuthProvider:
+    """获取认证提供器实例（单例）."""
+    return create_auth_provider()
+
+
+# ============================================================
+# 用户认证依赖
+# ============================================================
+
+
+def get_current_user() -> CurrentUser:
     """获取当前认证用户.
 
-    这个依赖：
-    1. 检查是否禁用认证（开发模式）
-    2. 如果禁用，返回测试用户
-    3. 否则从请求中提取认证信息并验证
-
-    Args:
-        request: FastAPI 请求对象
-        auth_provider: 认证提供器（通过依赖注入）
+    ✅ 科学的方式：使用 bento-security 提供的依赖
+    - 自动从 SecurityContext 获取用户
+    - 不需要手动适配 Request
+    - 中间件已经处理了所有认证逻辑
 
     Returns:
         当前认证的用户对象
@@ -33,18 +43,26 @@ async def get_current_user(
     """
     # 🔧 检查是否禁用认证（仅开发环境）
     if settings.disable_auth:
-        # 返回测试用户，具有所有权限
+        # 使用统一的权限定义
+        from bento_security import ProductPermissions
+
         return CurrentUser(
             id="test-user",
             username="test-user",
             email="test@example.com",
-            permissions=["product:read", "product:create", "product:update", "product:delete"],
+            permissions=[
+                ProductPermissions.READ,
+                ProductPermissions.CREATE,
+                ProductPermissions.UPDATE,
+                ProductPermissions.DELETE,
+            ],
             roles=["admin"],
             metadata={"auth_disabled": True, "environment": "development"},
         )
 
-    # 正常认证流程
-    user = await auth_provider.get_current_user(request)
+    # ✅ 使用 bento-security 的依赖（科学方式）
+    bento_dependency = get_current_user_dependency()
+    user = bento_dependency()
 
     if not user:
         raise HTTPException(

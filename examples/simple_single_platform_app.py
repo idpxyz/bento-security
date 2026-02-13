@@ -1,18 +1,16 @@
 """简化版本：如果你只用一个固定的认证平台（类似 Outline）."""
 
+# ============================================================
+# 1. 简单配置：直接创建 Provider（类似 Outline 的配置）
+# ============================================================
+# 方式 1: 环境变量
+import os
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 
 from bento_security import CurrentUser
 from bento_security.providers.logto import LogtoAuthProvider
-
-# ============================================================
-# 1. 简单配置：直接创建 Provider（类似 Outline 的配置）
-# ============================================================
-
-# 方式 1: 环境变量
-import os
 
 auth_provider = LogtoAuthProvider(
     endpoint=os.getenv("LOGTO_ENDPOINT", "https://your-app.logto.app"),
@@ -122,14 +120,14 @@ async def create_product(
   ✅ 只用一个固定的认证平台（如只用 Logto）
   ✅ 不需要切换平台
   ✅ 不需要多租户支持
-  
+
   → 使用【简化版】即可！（本文件）
 
 如果你的应用：
   ✅ 可能需要支持多个认证平台
   ✅ 需要多租户（不同租户不同认证）
   ✅ 需要最大的灵活性
-  
+
   → 使用【完整版】！（modern_fastapi_app）
 
 """

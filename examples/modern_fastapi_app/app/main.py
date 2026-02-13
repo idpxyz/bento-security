@@ -3,8 +3,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.deps import get_auth_provider
 from app.api.v1 import products, products_test
 from app.config.settings import settings
+from bento_security.integrations.fastapi import add_security_middleware
 
 
 def create_app() -> FastAPI:
@@ -14,6 +16,16 @@ def create_app() -> FastAPI:
         debug=settings.debug,
         docs_url="/docs",
         redoc_url="/redoc",
+    )
+
+    # ✅ bento-security 中间件（最重要！）
+    auth_provider = get_auth_provider()
+    add_security_middleware(
+        app,
+        auth_provider,
+        add_user_header=True,
+        add_tenant_header=True,
+        error_on_auth_failure=False,  # 开发友好
     )
 
     # CORS 配置

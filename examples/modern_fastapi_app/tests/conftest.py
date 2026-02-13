@@ -1,13 +1,12 @@
 """测试配置和 fixtures."""
 
 import pytest
+from app.core.dependencies import get_auth_provider
+from app.main import create_app
 from fastapi.testclient import TestClient
 
 from bento_security import CurrentUser
 from bento_security.providers.base import AuthProvider
-
-from app.main import create_app
-from app.core.dependencies import get_auth_provider
 
 
 class MockAuthProvider(AuthProvider):

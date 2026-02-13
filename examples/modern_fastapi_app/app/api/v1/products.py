@@ -2,12 +2,13 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, status
 from fastapi.security import HTTPBearer
 from pydantic import BaseModel
 
 from app.api.deps import get_current_user, require_permission
 from bento_security import CurrentUser
+from bento_security.permissions import ProductPermissions
 
 # 安全配置（用于 Swagger UI 显示）
 security = HTTPBearer(
@@ -76,7 +77,7 @@ async def list_products(
 async def create_product(
     product: ProductCreate,
     current_user: Annotated[CurrentUser, Depends(get_current_user)],
-    _: Annotated[None, Depends(require_permission("product:create"))],
+    _: Annotated[None, Depends(require_permission(ProductPermissions.CREATE))],
 ) -> ProductResponse:
     """创建新产品.
 
@@ -131,18 +132,17 @@ async def get_product(
 async def delete_product(
     product_id: str,
     current_user: Annotated[CurrentUser, Depends(get_current_user)],
-    _: Annotated[None, Depends(require_permission("product:delete"))],
+    _: Annotated[None, Depends(require_permission(ProductPermissions.DELETE))],
 ):
     """删除产品.
 
     展示需要特殊权限的操作。
+    ✅ 权限已经在依赖中检查过了，这里只需要业务逻辑。
     """
-    # 检查权限
-    if not current_user.has_permission("product:delete"):
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="No permission to delete products",
-        )
+    # ✅ 权限已经在 require_permission 依赖中检查过了
+    # 这里只需要实现业务逻辑
+
+    print(f"删除产品 {product_id}，操作者：{current_user.username}")
 
     # 模拟删除
     return None
